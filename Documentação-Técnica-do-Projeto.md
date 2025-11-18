@@ -588,7 +588,8 @@ A comunicação entre a renderização do volume e a GUI é feita por meio de ev
 * **NHDRLoadedEvent**: Disparado quando um arquivo NHDR é carregado. Contém o caminho do arquivo.
 * **RawLoadedEvent**: Disparado quando um arquivo RAW é carregado. Contém o caminho do arquivo.
 * **ColorChangedEvent**: Disparado quando o usuário altera a cor de renderização do volume.
-* **IsovalueChangedEvent**: Disparado quando o usuário altera o valor do isovalue, o que pode alterar a visualização do volume.
+* **MinIsovalueChangedEvent**: Disparado quando o usuário altera o valor do limite inferior de isovalor, o que pode alterar a visualização do volume.
+* **MaxIsovalueChangedEvent**: Disparado quando o usuário altera o valor do limite superior de isovalor, o que pode alterar a visualização do volume.
 * **ViewModeChangedEvent**: Disparado quando o usuário troca o modo de visualização (modo padrão ou transfer function).
 * **TransferFunctionImportedEvent**: Disparado quando um arquivo de função de transferência (transfer function) é importado.
 * **TransferFunctionExportedEvent**: Disparado quando um arquivo de função de transferência é exportado.
