@@ -600,7 +600,7 @@ A GUI, construída com **Dear PyGui**, oferece uma interface para que o usuário
 
 * **Carregamento de Arquivos**: O usuário pode selecionar um arquivo NHDR ou RAW, que é carregado no sistema e passado para a renderização.
 * **Controle de Cor**: O usuário pode alterar a cor de visualização do volume.
-* **Controle de Isovalue**: O usuário pode ajustar o limite inferior do isovalue (usado para alterar a visualização do volume).
+* **Controle de Isovalue**: O usuário pode ajustar o limite inferior do isovalor (usado para alterar a visualização do volume).
 * **Funções de Transferência**: O usuário pode importar ou exportar funções de transferência, que são usadas para alterar a forma como os valores de intensidade no volume são mapeados para cores.
 
 #### Fluxo de Interação entre a GUI e a Renderização
@@ -621,7 +621,7 @@ A GUI, construída com **Dear PyGui**, oferece uma interface para que o usuário
 
    * O usuário ajusta o slider de isovalue na GUI.
    * O evento `IsovalueChangedEvent` é gerado e enviado para a fila de eventos.
-   * O loop de renderização consome o evento e atualiza o valor de isovalue na renderização.
+   * O loop de renderização consome o evento e atualiza o valor de isovalor na renderização.
 
 4. **Alteração de Modo de Visualização**:
 
@@ -661,7 +661,7 @@ Este software foi desenvolvido utilizando as liguagens Python e GLSL (para os sh
 
 * ### Teste unitários
   Foram desenvolvidos testes unitários para as classes responsáveis pela leitura e manipulação dos dados volumétricos, ou seja, `NHDRReader`, `RawReader` e `VolumeNormalizer`.
-  Os arquivos de testes devem ser matidos na pasta `volumetric_viewer\tests` no repositório.
+  Os arquivos de testes devem ser mantidos na pasta `volumetric_viewer\tests` no repositório.
 
 * ### Testes Manuais
   Foram executados testes manuais para verificar o desempenho do sistema com diferentes conjuntos de dados volumétricos.
