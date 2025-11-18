@@ -61,7 +61,7 @@ O sistema deve permitir que o usuário possa alterar, na interface, o limite inf
 **Critérios de Aceitação:**
 
 * As alterações devem refletir imediatamente na renderização.
-* Os texels renderizados devem ter seu isovalor correspondente maior ou igual ao isovalor definido pelo usuário.
+* Os texels renderizados devem ter seu isovalor correspondente maior que o isovalor definido pelo usuário.
 ---
 ### **RF-007 - Escolha de limite superior de isovalor**
 
@@ -71,7 +71,7 @@ O sistema deve permitir que o usuário possa alterar, na interface, o limite sup
 **Critérios de Aceitação:**
 
 * As alterações devem refletir imediatamente na renderização.
-* Os texels renderizados devem ter seu isovalor correspondente menor ou igual ao isovalor definido pelo usuário.
+* Os texels renderizados devem ter seu isovalor correspondente menor que o isovalor definido pelo usuário.
 
 ---
 ### **RF-008 - Modo de visualização via função de transferencia**
