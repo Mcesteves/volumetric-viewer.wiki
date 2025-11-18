@@ -76,7 +76,7 @@ Se o arquivo que você quer importar importar não é válido, ou seja, não tem
 
 #### **Exceções ou Potenciais Problemas:**
 
-**Condição Prevista C5: Falha ao salvar o arquivo ou cancelar a operação:**
+**Condição Prevista C4: Falha ao salvar o arquivo ou cancelar a operação:**
 **Então faça:** Verifique se o caminho de salvamento está correto e se há permissões para gravar no local desejado.
 **Ou** ocorreu porque: O processo de salvamento foi interrompido ou a operação foi cancelada.
 
