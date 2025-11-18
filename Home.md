@@ -11,6 +11,8 @@ Principais funcionalidades:
 * Importação de Funções de Transferência: O usuário poderá fornecer ao sistema uma função de trasferência por meio de um arquivo que deverá ser salvo com a extensão *tfl.
 * Exportação de Funções de transferência: O usuário poderá salvar as funções de transferência que construir usando o editor em arquivos de extensão *tfl. TODO
 
+## [Documentação Técnica do Projeto](Documentacao)
+
 Esse programa foi concebido para atender estudantes e pesquisadores iniciantes na área de computação gráfica e visualização de dados que queiram uma ferramenta simples para explorar dados volumétricos e entendê-los melhor.
 O projeto foi desenvolvido como uma atividade de estudo e aplicação de conceitos, algoritmos e técnicas de renderização volumétrica, tendo em vista um possível tema para dissertação de mestrado na área de computação gráfica e tendo como objetivo desenvolver um software para aplicar tais estudos.
 Como resultado foi obtido um protótipo que utiliza a técnica de Raymarching para a renderização volumétrica e aplica otimizações como early-ray termination.
