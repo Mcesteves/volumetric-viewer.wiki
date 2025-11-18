@@ -424,7 +424,8 @@ Esse shader pode ser configurado para duas maneiras de visualização diferentes
 * **`uniform sampler1D transferFuncTex`**: A textura de função de transferência 1D, usada para mapear as densidades para cores no modo de visualização baseado na função de transferência (`viewMode == 1`).
 * **`uniform vec3 volumeScale`**: Fator de escala para ajustar o volume de dados para um espaço de coordenadas 1x1x1. Necessário para garantir que o volume seja mapeado corretamente para a área da textura.
 * **`uniform vec3 volumeColor`**: Cor a ser usada no modo isovalor.
-* **`uniform float isovalueLimit`**: Limite de densidade para o modo isovalor. Somente densidades maiores que esse valor são exibidas.
+* **`uniform float minIsovalueLimit`**: Limite inferior de densidade para o modo isovalor. Somente densidades maiores que esse valor são exibidas.
+* **`uniform float maxIsovalueLimit`**: Limite de superior densidade para o modo isovalor. Somente densidades menores que esse valor são exibidas.
 * **`uniform int viewMode`**: Define o modo de visualização. Se for `0`, usa o modo isovalor. Se for `1`, usa a função de transferência.
 * **`in vec3 fragPos`**: A posição do fragmento (pixel) sendo processado na tela. Esta posição é usada para calcular a direção do feixe de raycasting.
 
@@ -600,7 +601,7 @@ A GUI, construída com **Dear PyGui**, oferece uma interface para que o usuário
 
 * **Carregamento de Arquivos**: O usuário pode selecionar um arquivo NHDR ou RAW, que é carregado no sistema e passado para a renderização.
 * **Controle de Cor**: O usuário pode alterar a cor de visualização do volume.
-* **Controle de Isovalue**: O usuário pode ajustar o limite inferior do isovalor (usado para alterar a visualização do volume).
+* **Controle de Isovalue**: O usuário pode ajustar os limites inferior e superior do isovalor (usado para alterar a visualização do volume).
 * **Funções de Transferência**: O usuário pode importar ou exportar funções de transferência, que são usadas para alterar a forma como os valores de intensidade no volume são mapeados para cores.
 
 #### Fluxo de Interação entre a GUI e a Renderização
@@ -617,19 +618,25 @@ A GUI, construída com **Dear PyGui**, oferece uma interface para que o usuário
    * O evento `ColorChangedEvent` é disparado e passado para a fila de eventos.
    * O loop de renderização consome o evento e aplica a nova cor ao volume.
 
-3. **Alteração de Isovalue**:
+3. **Alteração de Limite Inferior de Isovalor**:
 
-   * O usuário ajusta o slider de isovalue na GUI.
-   * O evento `IsovalueChangedEvent` é gerado e enviado para a fila de eventos.
-   * O loop de renderização consome o evento e atualiza o valor de isovalor na renderização.
+   * O usuário ajusta o slider de limite inferior de isovalor na GUI.
+   * O evento `MinIsovalueChangedEvent` é gerado e enviado para a fila de eventos.
+   * O loop de renderização consome o evento e atualiza o valor de limite inferior de isovalor na renderização.
 
-4. **Alteração de Modo de Visualização**:
+4. **Alteração de Limite Superior de Isovalor**:
+
+   * O usuário ajusta o slider de limite superior de isovalor na GUI.
+   * O evento `MaxIsovalueChangedEvent` é gerado e enviado para a fila de eventos.
+   * O loop de renderização consome o evento e atualiza o valor de limite superior de isovalor na renderização.
+
+5. **Alteração de Modo de Visualização**:
 
    * O usuário seleciona o modo de visualização (modo padrão ou função de transferência).
    * O evento `ViewModeChangedEvent` é gerado e enviado para a fila de eventos.
    * O loop de renderização consome o evento e altera o modo de visualização de acordo com o valor.
 
-5. **Importação/Exportação de Funções de Transferência**:
+6. **Importação/Exportação de Funções de Transferência**:
 
    * O usuário pode importar ou exportar arquivos de funções de transferência através dos botões correspondentes na GUI.
    * Quando o evento de importação ou exportação ocorre, os dados são lidos e a função de transferência é atualizada ou salva no sistema.
