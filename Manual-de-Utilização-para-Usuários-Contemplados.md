@@ -52,7 +52,7 @@ Se o slider for posicionado em um valor maior do que o atual limite superior est
 **Então faça:** Reposicione o limite superior para um valor acima ou igual ao pretendido para o limite inferior e tente ajustar o limite inferior novamente.
 
 ---
-### **Para Ajustar o Isovalor Superior**
+### **Para Ajustar o Limite Superior de Isovalor**
 
 **Passo 1:** Na seção ***Isovalue Superior Limit***, mova o slider para o valor desejado entre 0 e 255. O novo valor será automaticamente aplicado.
 
