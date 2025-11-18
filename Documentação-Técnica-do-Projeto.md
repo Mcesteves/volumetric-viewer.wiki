@@ -115,23 +115,6 @@ O sistema deve permitir que o usuário exporte uma função de transferência no
 * Caso ocorra algum erro durante a gravação, o sistema deve emitir uma mensagem clara e continuar funcional. 
 ---
 
-
-### **RF-**
-
-**Descrição:**
-
-**Critérios de Aceitação:**
-
-### **RF-00 - Exportação de captura**
-
-**Descrição:**
-Permitir exportar a imagem atual da visualização para PNG ou JPEG.
-
-**Critérios de Aceitação:**
-* A imagem exportada deve refletir exatamente o estado atual da tela.
-
----
-
 ## 2.  Requisitos Não-Funcionais
 
 ### **RNF-001 - Usabilidade - Interface**
