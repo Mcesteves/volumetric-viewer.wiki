@@ -639,3 +639,30 @@ A GUI, construída com **Dear PyGui**, oferece uma interface para que o usuário
 1. **Início**: A função `main` inicializa a janela OpenGL e a interface gráfica usando o Dear PyGui.
 2. **Loop de Renderização**: O loop de renderização continua a ser executado enquanto a janela está aberta. Ele consome eventos da fila e atualiza a renderização com base nas ações do usuário.
 3. **Thread de GUI**: A GUI é executada em uma thread separada, permitindo que o usuário interaja com os controles enquanto a renderização continua.
+
+## 5. Sobre o Código 
+
+### 5.1 Linguagem
+
+Este software foi desenvolvido utilizando as liguagens Python e GLSL (para os shaders).
+
+### 5.2 Bibliotecas utilizadas
+
+* Numpy
+* Pyglm
+* DearPyGUI
+* PyOpenGL
+* Glfw
+* Pynrrd
+* Pytest
+* Ruff
+
+## 5.3 Testes
+
+* ### Teste unitários
+  Foram desenvolvidos testes unitários para as classes responsáveis pela leitura e manipulação dos dados volumétricos, ou seja, `NHDRReader`, `RawReader` e `VolumeNormalizer`.
+  Os arquivos de testes devem ser matidos na pasta `volumetric_viewer\tests` no repositório.
+
+* ### Testes Manuais
+  Foram executados testes manuais para verificar o desempenho do sistema com diferentes conjuntos de dados volumétricos.
+  Alguns dos datasets utilizados para os testes podem ser encontrados na pasta `volumetric_viewer\tests` do repositório.
