@@ -11,8 +11,6 @@ Principais funcionalidades:
 * Importação de Funções de Transferência: O usuário poderá fornecer ao sistema uma função de trasferência por meio de um arquivo que deverá ser salvo com a extensão *tfl.
 * Exportação de Funções de transferência: O usuário poderá salvar as funções de transferência que construir usando o editor em arquivos de extensão *tfl. TODO
 
-## [Documentação Técnica do Projeto](Documentacao)
-
 Esse programa foi concebido para atender estudantes e pesquisadores iniciantes na área de computação gráfica e visualização de dados que queiram uma ferramenta simples para explorar dados volumétricos e entendê-los melhor.
 O projeto foi desenvolvido como uma atividade de estudo e aplicação de conceitos, algoritmos e técnicas de renderização volumétrica, tendo em vista um possível tema para dissertação de mestrado na área de computação gráfica e tendo como objetivo desenvolver um software para aplicar tais estudos.
 Como resultado foi obtido um protótipo que utiliza a técnica de Raymarching para a renderização volumétrica e aplica otimizações como early-ray termination.
@@ -38,3 +36,4 @@ Ana está estudando computação gráfica. Ela está querendo visualizar um conj
 
 Ana está estudando computação gráfica. Ela está querendo visualizar um dataset que tenha estruturas sobrepostas interessantes. Ela decide testar o dataset de um dente. Ela quer saber se nesse dataset seria possível visualizar estruturas internas do dente. Ela carrega o modelo no visualizador. Ela modifica o isovalor mínimo visualizado no software. Ela vê que a imagem renderizada se modifica e vai revelando o dente e algumas de suas estruturas internas. Ela tenta encontrar alguns isovalores em que a visualização de algumas estruturas pareça mais isolada, mas o dataset parecer ter muito ruído. Sem isovalores bem difinidos, ela muda o modo do visualizador para visualizar utilizando função de transferência. Ela define uma função de transferência um pouco "às cegas" em um arquivo de texto na estrutura pedida pelo programa e salva com a extensão ".tfl". Ela importa a função de transferência que criou para o visualizador. Ela vê que mesmo com a função de transferência, nenhuma estrutura interna é revelada e a visualização continua bem ruim e com muito ruído. Ana fica frustrada por não conseguir visualizar os dados mesmo após o esforço de definir uma função de transferência. Ana desiste do dataset.
 
+## [Documentação Técnica do Projeto](Documentacao)
