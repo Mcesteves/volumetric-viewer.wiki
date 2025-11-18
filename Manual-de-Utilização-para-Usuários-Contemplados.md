@@ -37,17 +37,32 @@ Se o arquivo que você quer visualizar não for válido, ou seja, não é .nhdr 
 
 **Condição Prevista C2: Valores além do limite rgb:**
 Se valores fora do intervalo 0 a 255 forem fornecidos, eles serão automaticamente ajustados para dentro do intervalo. Ou seja valores menores que zero serão lidos como 0 e valores superiores a 255 serão lidos como 255.
-**Então faça:** Sempre manteha os valores fornecidos manualmente entre 0 e 255.
+**Então faça:** Sempre mantenha os valores fornecidos manualmente entre 0 e 255.
 
 ---
 
-### **Para Ajustar o Isovalor Inferior**
+### **Para Ajustar o Limite Inferior de Isovalor**
 
 **Passo 1:** Na seção ***Isovalue Inferior Limit***, mova o slider para o valor desejado entre 0 e 255. O novo valor será automaticamente aplicado.
 
+#### **Exceções ou Potenciais Problemas:**
+
+**Condição Prevista C1: Valor pretendido é superior ao limite superior:**
+Se o slider for posicionado em um valor maior do que o atual limite superior estabelecido, o slider automaticamente será posicionado no mesmo valor definido para o limite superior.
+**Então faça:** Reposicione o limite superior para um valor acima ou igual ao pretendido para o limite inferior e tente ajustar o limite inferior novamente.
+
+---
+### **Para Ajustar o Isovalor Superior**
+
+**Passo 1:** Na seção ***Isovalue Superior Limit***, mova o slider para o valor desejado entre 0 e 255. O novo valor será automaticamente aplicado.
+
+**Condição Prevista C1: Valor pretendido é inferior ao limite inferior:**
+Se o slider for posicionado em um valor menor do que o atual limite inferior estabelecido, o slider automaticamente será posicionado no mesmo valor definido para o limiteinferior.
+**Então faça:** Reposicione o limite inferior para um valor abaixo ou igual ao pretendido para o limite superior e tente ajustar o limite superior novamente.
+
 ---
 
-### **Para Importar uma Função de Transferência no modo *Tranfer Function View***
+### **Para Importar uma Função de Transferência no modo *Transfer Function View***
 
 **Passo 1:** Clique no botão ***Import Transfer Function***.
 
