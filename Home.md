@@ -6,10 +6,10 @@ Esse software é um visualizador de dados volumétricos cujo principal objetivo 
 
 Principais funcionalidades:
 * Carregamento de arquivos: O sistema possibilita o carregamento de dados volumétricos que estejam salvos em formato NRRD ou em formato RAW.
-* Dois modos de visualização: O sistema oferece ao usuário dois modos de visualização, sendo eles: visualização por limitação do isovalor - chamada de "Visualização Default" - e visualização com função de transferência.
-* Criação/Edição de funções de transferência: O sistema oferece uma seção onde o usuário consegue definir funções de transferência pela interface, sem precisar abrir um editor de código e escrever. TODO
+* Dois modos de visualização: O sistema oferece ao usuário dois modos de visualização, sendo eles: visualização por limitação do isovalor - chamada de "Visualização Default" - e Visualização por Função de Transferência.
+* Criação/Edição de funções de transferência: O sistema oferece uma seção onde o usuário consegue definir funções de transferência pela interface, sem precisar abrir um editor de código e escrever.
 * Importação de Funções de Transferência: O usuário poderá fornecer ao sistema uma função de trasferência por meio de um arquivo que deverá ser salvo com a extensão *tfl.
-* Exportação de Funções de transferência: O usuário poderá salvar as funções de transferência que construir usando o editor em arquivos de extensão *tfl. TODO
+* Exportação de Funções de transferência: O usuário poderá salvar as funções de transferência que construir usando o editor em arquivos de extensão *tfl.
 
 Esse programa foi concebido para atender estudantes e pesquisadores iniciantes na área de computação gráfica e visualização de dados que queiram uma ferramenta simples para explorar dados volumétricos e entendê-los melhor.
 O projeto foi desenvolvido como uma atividade de estudo e aplicação de conceitos, algoritmos e técnicas de renderização volumétrica, tendo em vista um possível tema para dissertação de mestrado na área de computação gráfica e tendo como objetivo desenvolver um software para aplicar tais estudos.
