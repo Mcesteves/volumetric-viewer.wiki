@@ -73,13 +73,13 @@ Se o slider for posicionado em um valor menor do que o atual limite inferior est
 
 #### **Exceções ou Potenciais Problemas:**
 
-**Condição Prevista C3: Arquivo .tfl não encontrado ou inválido:**
+**Condição Prevista C1: Arquivo .tfl não encontrado ou inválido:**
 Se o arquivo que você quer importar importar não é válido, ou seja, não tem extensão .tfl, ele não aparecerá na caixa de seleção.
 **Então faça:** Verifique se o arquivo tem a extensão .tfl, se não tiver, tente salvá-lo com essa extensão.
 
 ---
 
-### **Para Exportar uma Função de Transferência no modo *Tranfer Function View***
+### **Para Exportar uma Função de Transferência no modo *Transfer Function View***
 
 **Passo 1:** Clique no botão ***Export Transfer Function***.
 
@@ -91,8 +91,42 @@ Se o arquivo que você quer importar importar não é válido, ou seja, não tem
 
 #### **Exceções ou Potenciais Problemas:**
 
-**Condição Prevista C4: Falha ao salvar o arquivo ou cancelar a operação:**
+**Condição Prevista C1: Falha ao salvar o arquivo ou cancelar a operação:**
 **Então faça:** Verifique se o caminho de salvamento está correto e se há permissões para gravar no local desejado.
-**Ou** ocorreu porque: O processo de salvamento foi interrompido ou a operação foi cancelada.
+**Ou ocorreu porque** : O processo de salvamento foi interrompido ou a operação foi cancelada.
 
 ---
+
+### **Para Adicionar Pontos a uma Função de Transferência no modo *Transfer Function View***
+
+**Passo 1:** Clique no gráfico com o botão esquerdo do mouse para adicionar pontos.
+
+#### **Exceções ou Potenciais Problemas:**
+
+**Condição Prevista C1: O clique não adicionou nenhum ponto:**
+**Então faça:** Verifique se o lugar onde você está clicando está dentro do limite previsto para a função de transferência, ou seja, 0  < x < 255 e 0 < y < 1.0.
+
+**Ou faça**: Verifique se onde você clicou, já não existe um ponto. Tente de novo.
+
+---
+
+### **Para Remover Pontos de uma Função de Transferência no modo *Transfer Function View***
+
+**Passo 1:** Clique no gráfico com o botão direito do mouse para remover pontos.
+
+#### **Exceções ou Potenciais Problemas:**
+
+**Condição Prevista C1: O clique não removeu nenhum ponto:**
+**Então faça:** Verifique se o lugar onde você está clicando tem realmente um ponto. Tente de novo.
+
+---
+
+### **Para Remover Todos os Pontos de uma Função de Transferência no modo *Transfer Function View***
+
+**Passo 1:** Clique no botão ***Clear Points***.
+
+---
+
+### **Para Escolher o Gradiente de Cores de uma Função de Transferência no modo *Transfer Function View***
+
+**Passo 1:** Escolha um dos "radio buttons" correspondentes a um dos gradientes exibidos na interface.
