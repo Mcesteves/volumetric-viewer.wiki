@@ -114,6 +114,32 @@ O sistema deve permitir que o usuário exporte uma função de transferência no
 * Dado que há um volume carregado e uma função de transferência definida, então o arquivo deve ser gravado.
 * Caso ocorra algum erro durante a gravação, o sistema deve emitir uma mensagem clara e continuar funcional. 
 ---
+### **RF-011 - Criação de função de transferência**
+
+**Descrição:**
+O sistema deve permitir que o usuário crie uma função de transferência pela interface, definindo seus pontos".
+
+**Critérios de Aceitação:**
+
+* Dado que há um volume carregado e uma função de transferência definida, a renderização deve estar de acordo.
+---
+### **RF-012 - Edição de função de transferência**
+
+**Descrição:**
+O sistema deve permitir que o usuário modifique uma função de transferência pela interface, redefinindo seus pontos".
+
+**Critérios de Aceitação:**
+
+* Dado que há um volume carregado e uma função de transferência definida, a renderização deve estar de acordo.
+---
+### **RF-013 - Definição de Gradiente de Cores**
+
+**Descrição:**
+O sistema deve permitir que o usuário escolha o gradiente de cores a ser utilizado na visualização por função de transferência".
+
+**Critérios de Aceitação:**
+
+* Dado que há um volume carregado e uma função de transferência definida, a renderização deve estar de acordo com a opção de gradiente escolhida pelo usuário.
 
 ## 2.  Requisitos Não-Funcionais
 
@@ -529,7 +555,7 @@ A classe `TransferFunctionManager` atua como um gerenciador para a classe `Trans
 
 * **`update_transfer_function(self, data: dict)`**: Atualiza a função de transferência com os dados fornecidos em um dicionário `data`. O dicionário deve conter as chaves `color_knots` e `alpha_knots`, que são passadas para o método `update` da classe `TransferFunction`.
 
-* **`read_file(self, filename: str)`**: Lê um arquivo de texto contendo os nós de cor e alpha. O arquivo deve ter uma linha para cada nó, onde os nós de cor são representados por quatro valores (r, g, b, intensidade) e os nós de alpha são representados por dois valores (alpha, intensidade). A função retorna um dicionário com os nós organizados nas chaves `alpha_knots` e `color_knots`.
+* **`read_file(self, filename: str, colors: list)`**: Lê um arquivo de texto contendo os nós de alpha. O arquivo deve ter uma linha para cada nó, onde os nós de alpha são representados por dois valores (intensidade, alpha). A função retorna um dicionário com os nós organizados nas chaves `alpha_knots` e `color_knots`. Sendo que `color_knots` é dado pela lista `colors` recebida como parâmetro e representa o gradiente de cores selecionado na interface.
 
 * **`write_file(self, filename: str)`**: Escreve os nós de cor e alpha da função de transferência em um arquivo de texto. Cada linha de nó de cor contém quatro valores (r, g, b, intensidade) e cada linha de nó de alpha contém dois valores (alpha, intensidade).
 
@@ -564,9 +590,7 @@ A classe `ArcballCamera` implementa uma câmera do tipo "arcball" para permitir 
 
 #### **Métodos**
 
-* **`__init__(self, target: glm.vec3, distance: float = 3.0, yaw: float = -135.0, pitch: float = -30.0, sensitivity: float = 0.3, zoom_speed: float = 1.0, min_distance: float = 0.1, max_distance: float = 100.0)`**:
-
-  * Inicializa a câmera com parâmetros fornecidos ou com valores padrão. A posição inicial é calculada com base no `yaw`, `pitch` e `distance` em relação ao `target`.
+* **`__init__(self, target: glm.vec3, distance: float = 3.0, yaw: float = -135.0, pitch: float = -30.0, sensitivity: float = 0.3, zoom_speed: float = 1.0, min_distance: float = 0.1, max_distance: float = 100.0)`**: Inicializa a câmera com parâmetros fornecidos ou com valores padrão. A posição inicial é calculada com base no `yaw`, `pitch` e `distance` em relação ao `target`.
 
 * **`update_camera(self) -> None`**: Atualiza a posição da câmera e a matriz de visão com base nos ângulos de rotação (`yaw`, `pitch`), na distância (`distance`) e no ponto de destino (`target`).
 
@@ -593,6 +617,7 @@ A comunicação entre a renderização do volume e a GUI é feita por meio de ev
 * **ViewModeChangedEvent**: Disparado quando o usuário troca o modo de visualização (modo padrão ou transfer function).
 * **TransferFunctionImportedEvent**: Disparado quando um arquivo de função de transferência (transfer function) é importado.
 * **TransferFunctionExportedEvent**: Disparado quando um arquivo de função de transferência é exportado.
+* **TransferFunctionUpdateEvent**: Disparado quando a função de trasferência em uso é modificada ou quando o gradiente de cores selecionado muda.
 
 Esses eventos são gerenciados pela fila de eventos `EventQueue`, que é consumida tanto pelo loop de renderização quanto pelo loop de eventos da GUI.
 
@@ -603,7 +628,8 @@ A GUI, construída com **Dear PyGui**, oferece uma interface para que o usuário
 * **Carregamento de Arquivos**: O usuário pode selecionar um arquivo NHDR ou RAW, que é carregado no sistema e passado para a renderização.
 * **Controle de Cor**: O usuário pode alterar a cor de visualização do volume.
 * **Controle de Isovalue**: O usuário pode ajustar os limites inferior e superior do isovalor (usado para alterar a visualização do volume).
-* **Funções de Transferência**: O usuário pode importar ou exportar funções de transferência, que são usadas para alterar a forma como os valores de intensidade no volume são mapeados para cores.
+* **Funções de Transferência**: O usuário pode definir, editar, importar ou exportar funções de transferência, que são usadas para alterar a forma como os valores de intensidade no volume são mapeados para cores.
+* **Controle de Gradiente de Cor**: O usuário pode escolher um gradiente de cores, dentre opções pré-definidas, para utilizar na visualização por função de transferência.
 
 #### Fluxo de Interação entre a GUI e a Renderização
 
@@ -642,6 +668,16 @@ A GUI, construída com **Dear PyGui**, oferece uma interface para que o usuário
    * O usuário pode importar ou exportar arquivos de funções de transferência através dos botões correspondentes na GUI.
    * Quando o evento de importação ou exportação ocorre, os dados são lidos e a função de transferência é atualizada ou salva no sistema.
 
+7. **Criação e Edição de Funções de Transferência**:
+   * O usuário pode definir e editar funções de transferência através de um gráfico em que é permitido adicionar e remover pontos.
+   * Quando um ponto é adicionado ou removido, o evento `TranferFunctionUpdateEvent` é gerado e enviado para a fila de eventos.
+   * O loop de renderização consome o evento e altera a visualização de acordo com a nova função de transferência definida.
+
+8. **Alteração do Gradiente de Cores Visualização por Função de Transferência**:
+   * O usuário pode escolher um gradiente de cores, dentre opções pré-definidas, para utilizar na visualização.
+   * Quando um gradiente é selecionado, o evento `TranferFunctionUpdateEvent` é gerado e enviado para a fila de eventos.
+   * O loop de renderização consome o evento e altera a visualização de acordo com a nova função de transferência definida.
+
 #### Fluxo de Execução
 
 1. **Início**: A função `main` inicializa a janela OpenGL e a interface gráfica usando o Dear PyGui.
@@ -664,6 +700,7 @@ Este software foi desenvolvido utilizando as liguagens Python e GLSL (para os sh
 * Pynrrd
 * Pytest
 * Ruff
+* Scipy
 
 ## 5.3 Testes
 
